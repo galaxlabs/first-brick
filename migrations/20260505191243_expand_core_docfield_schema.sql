@@ -1,0 +1,133 @@
+-- +goose Up
+
+ALTER TABLE core_docfield
+    ADD COLUMN IF NOT EXISTS field_order_group TEXT,
+    ADD COLUMN IF NOT EXISTS columns INT DEFAULT 0,
+    ADD COLUMN IF NOT EXISTS length INT DEFAULT 0,
+    ADD COLUMN IF NOT EXISTS precision_value TEXT,
+    ADD COLUMN IF NOT EXISTS non_negative BOOLEAN NOT NULL DEFAULT FALSE,
+
+    ADD COLUMN IF NOT EXISTS reqd BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS not_nullable BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS is_virtual BOOLEAN NOT NULL DEFAULT FALSE,
+
+    ADD COLUMN IF NOT EXISTS search_index BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS in_filter BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS in_global_search BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS in_preview BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS in_import_template BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS sticky BOOLEAN NOT NULL DEFAULT FALSE,
+
+    ADD COLUMN IF NOT EXISTS bold BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS translatable BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS allow_in_quick_entry BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS show_on_timeline BOOLEAN NOT NULL DEFAULT FALSE,
+
+    ADD COLUMN IF NOT EXISTS print_hide BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS print_hide_if_no_value BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS report_hide BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS print_width TEXT,
+    ADD COLUMN IF NOT EXISTS width TEXT,
+    ADD COLUMN IF NOT EXISTS max_height TEXT,
+
+    ADD COLUMN IF NOT EXISTS fetch_from TEXT,
+    ADD COLUMN IF NOT EXISTS fetch_if_empty BOOLEAN NOT NULL DEFAULT FALSE,
+
+    ADD COLUMN IF NOT EXISTS mandatory_depends_on TEXT,
+    ADD COLUMN IF NOT EXISTS read_only_depends_on TEXT,
+    ADD COLUMN IF NOT EXISTS collapsible BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS collapsible_depends_on TEXT,
+    ADD COLUMN IF NOT EXISTS hide_border BOOLEAN NOT NULL DEFAULT FALSE,
+
+    ADD COLUMN IF NOT EXISTS permlevel INT NOT NULL DEFAULT 0,
+    ADD COLUMN IF NOT EXISTS ignore_user_permissions BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS allow_on_submit BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS allow_bulk_edit BOOLEAN NOT NULL DEFAULT FALSE,
+
+    ADD COLUMN IF NOT EXISTS no_copy BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS set_only_once BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS remember_last_selected_value BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS ignore_xss_filter BOOLEAN NOT NULL DEFAULT FALSE,
+
+    ADD COLUMN IF NOT EXISTS alignment TEXT,
+    ADD COLUMN IF NOT EXISTS placeholder TEXT,
+    ADD COLUMN IF NOT EXISTS documentation_url TEXT,
+    ADD COLUMN IF NOT EXISTS oldfieldname TEXT,
+    ADD COLUMN IF NOT EXISTS oldfieldtype TEXT,
+
+    ADD COLUMN IF NOT EXISTS hide_days BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS hide_seconds BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS sort_options BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS link_filters JSONB,
+    ADD COLUMN IF NOT EXISTS make_attachment_public BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS mask BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS button_color TEXT,
+    ADD COLUMN IF NOT EXISTS show_description_on_click BOOLEAN NOT NULL DEFAULT FALSE;
+
+CREATE INDEX IF NOT EXISTS idx_core_docfield_fieldtype
+    ON core_docfield(fieldtype);
+
+CREATE INDEX IF NOT EXISTS idx_core_docfield_list_view
+    ON core_docfield(doctype, in_list_view);
+
+CREATE INDEX IF NOT EXISTS idx_core_docfield_search_index
+    ON core_docfield(doctype, search_index);
+
+CREATE INDEX IF NOT EXISTS idx_core_docfield_global_search
+    ON core_docfield(doctype, in_global_search);
+
+-- +goose Down
+
+ALTER TABLE core_docfield
+    DROP COLUMN IF EXISTS show_description_on_click,
+    DROP COLUMN IF EXISTS button_color,
+    DROP COLUMN IF EXISTS mask,
+    DROP COLUMN IF EXISTS make_attachment_public,
+    DROP COLUMN IF EXISTS link_filters,
+    DROP COLUMN IF EXISTS sort_options,
+    DROP COLUMN IF EXISTS hide_seconds,
+    DROP COLUMN IF EXISTS hide_days,
+    DROP COLUMN IF EXISTS oldfieldtype,
+    DROP COLUMN IF EXISTS oldfieldname,
+    DROP COLUMN IF EXISTS documentation_url,
+    DROP COLUMN IF EXISTS placeholder,
+    DROP COLUMN IF EXISTS alignment,
+    DROP COLUMN IF EXISTS ignore_xss_filter,
+    DROP COLUMN IF EXISTS remember_last_selected_value,
+    DROP COLUMN IF EXISTS set_only_once,
+    DROP COLUMN IF EXISTS no_copy,
+    DROP COLUMN IF EXISTS allow_bulk_edit,
+    DROP COLUMN IF EXISTS allow_on_submit,
+    DROP COLUMN IF EXISTS ignore_user_permissions,
+    DROP COLUMN IF EXISTS permlevel,
+    DROP COLUMN IF EXISTS hide_border,
+    DROP COLUMN IF EXISTS collapsible_depends_on,
+    DROP COLUMN IF EXISTS collapsible,
+    DROP COLUMN IF EXISTS read_only_depends_on,
+    DROP COLUMN IF EXISTS mandatory_depends_on,
+    DROP COLUMN IF EXISTS fetch_if_empty,
+    DROP COLUMN IF EXISTS fetch_from,
+    DROP COLUMN IF EXISTS max_height,
+    DROP COLUMN IF EXISTS width,
+    DROP COLUMN IF EXISTS print_width,
+    DROP COLUMN IF EXISTS report_hide,
+    DROP COLUMN IF EXISTS print_hide_if_no_value,
+    DROP COLUMN IF EXISTS print_hide,
+    DROP COLUMN IF EXISTS show_on_timeline,
+    DROP COLUMN IF EXISTS allow_in_quick_entry,
+    DROP COLUMN IF EXISTS translatable,
+    DROP COLUMN IF EXISTS bold,
+    DROP COLUMN IF EXISTS sticky,
+    DROP COLUMN IF EXISTS in_import_template,
+    DROP COLUMN IF EXISTS in_preview,
+    DROP COLUMN IF EXISTS in_global_search,
+    DROP COLUMN IF EXISTS in_filter,
+    DROP COLUMN IF EXISTS search_index,
+    DROP COLUMN IF EXISTS is_virtual,
+    DROP COLUMN IF EXISTS not_nullable,
+    DROP COLUMN IF EXISTS reqd,
+    DROP COLUMN IF EXISTS non_negative,
+    DROP COLUMN IF EXISTS precision_value,
+    DROP COLUMN IF EXISTS length,
+    DROP COLUMN IF EXISTS columns,
+    DROP COLUMN IF EXISTS field_order_group;

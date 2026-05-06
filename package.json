@@ -1,0 +1,25 @@
+{
+  "name": "first-brick-framework",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Go based metadata-driven framework with Vanilla JS Desk and DocType Builder",
+  "scripts": {
+    "dev": "node esbuild --watch",
+    "build": "node esbuild",
+    "production": "node esbuild --production"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@popperjs/core": "^2.11.8",
+    "esbuild": "^0.25.0",
+    "fast-glob": "^3.3.2",
+    "sortablejs": "^1.15.2"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "sass": "^1.83.0"
+  }
+}

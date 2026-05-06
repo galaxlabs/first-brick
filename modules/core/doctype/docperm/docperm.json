@@ -1,0 +1,175 @@
+{
+  "name": "DocPerm",
+  "module": "Core",
+  "label": "DocPerm",
+  "table_name": "core_docperm",
+  "is_core": true,
+  "is_single": false,
+  "is_submittable": false,
+  "is_tree": false,
+  "is_child_table": true,
+  "allow_import": true,
+  "allow_export": true,
+  "track_changes": true,
+  "controller": "internal/core/docperm",
+  "naming_rule": "autoname",
+  "fields": [
+    {
+      "fieldname": "role_and_level",
+      "label": "Role and Level",
+      "fieldtype": "Section Break",
+      "idx": 1
+    },
+    {
+      "fieldname": "role",
+      "label": "Role",
+      "fieldtype": "Link",
+      "options": "Role",
+      "required": true,
+      "reqd": true,
+      "in_list_view": true,
+      "idx": 2
+    },
+    {
+      "fieldname": "if_owner",
+      "label": "If user is the owner",
+      "fieldtype": "Check",
+      "default": "0",
+      "description": "Apply this rule if the User is the Owner",
+      "idx": 3
+    },
+    {
+      "fieldname": "permlevel",
+      "label": "Level",
+      "fieldtype": "Int",
+      "default": "0",
+      "in_list_view": true,
+      "idx": 4
+    },
+    {
+      "fieldname": "section_break_4",
+      "label": "Permissions",
+      "fieldtype": "Section Break",
+      "idx": 5
+    },
+    {
+      "fieldname": "select",
+      "label": "Select",
+      "fieldtype": "Check",
+      "default": "0",
+      "in_list_view": true,
+      "idx": 6
+    },
+    {
+      "fieldname": "read",
+      "label": "Read",
+      "fieldtype": "Check",
+      "default": "1",
+      "in_list_view": true,
+      "idx": 7
+    },
+    {
+      "fieldname": "write",
+      "label": "Write",
+      "fieldtype": "Check",
+      "default": "1",
+      "in_list_view": true,
+      "idx": 8
+    },
+    {
+      "fieldname": "create",
+      "label": "Create",
+      "fieldtype": "Check",
+      "default": "1",
+      "in_list_view": true,
+      "idx": 9
+    },
+    {
+      "fieldname": "delete",
+      "label": "Delete",
+      "fieldtype": "Check",
+      "default": "1",
+      "in_list_view": true,
+      "idx": 10
+    },
+    {
+      "fieldname": "submit",
+      "label": "Submit",
+      "fieldtype": "Check",
+      "default": "0",
+      "in_list_view": true,
+      "idx": 11
+    },
+    {
+      "fieldname": "cancel",
+      "label": "Cancel",
+      "fieldtype": "Check",
+      "default": "0",
+      "in_list_view": true,
+      "idx": 12
+    },
+    {
+      "fieldname": "amend",
+      "label": "Amend",
+      "fieldtype": "Check",
+      "default": "0",
+      "idx": 13
+    },
+    {
+      "fieldname": "mask",
+      "label": "Mask",
+      "fieldtype": "Check",
+      "default": "0",
+      "idx": 14
+    },
+    {
+      "fieldname": "additional_permissions",
+      "label": "Additional Permissions",
+      "fieldtype": "Section Break",
+      "idx": 15
+    },
+    {
+      "fieldname": "report",
+      "label": "Report",
+      "fieldtype": "Check",
+      "default": "1",
+      "idx": 16
+    },
+    {
+      "fieldname": "export",
+      "label": "Export",
+      "fieldtype": "Check",
+      "default": "1",
+      "idx": 17
+    },
+    {
+      "fieldname": "import",
+      "label": "Import",
+      "fieldtype": "Check",
+      "default": "0",
+      "idx": 18
+    },
+    {
+      "fieldname": "share",
+      "label": "Share",
+      "fieldtype": "Check",
+      "default": "1",
+      "idx": 19
+    },
+    {
+      "fieldname": "print",
+      "label": "Print",
+      "fieldtype": "Check",
+      "default": "1",
+      "idx": 20
+    },
+    {
+      "fieldname": "email",
+      "label": "Email",
+      "fieldtype": "Check",
+      "default": "1",
+      "idx": 21
+    }
+  ],
+  "actions": []
+}

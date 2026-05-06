@@ -1,0 +1,99 @@
+{
+  "name": "DocType Action",
+  "module": "Core",
+  "label": "DocType Action",
+  "table_name": "core_doctype_action",
+  "is_core": true,
+  "is_single": false,
+  "is_submittable": false,
+  "is_tree": false,
+  "is_child_table": true,
+  "allow_import": true,
+  "allow_export": true,
+  "track_changes": true,
+  "controller": "internal/core/doctypeaction",
+  "naming_rule": "autoname",
+  "fields": [
+    {
+      "fieldname": "doctype",
+      "label": "DocType",
+      "fieldtype": "Link",
+      "options": "DocType",
+      "required": true,
+      "in_list_view": true,
+      "idx": 1
+    },
+    {
+      "fieldname": "action_name",
+      "label": "Action Name",
+      "fieldtype": "Data",
+      "required": true,
+      "in_list_view": true,
+      "idx": 2
+    },
+    {
+      "fieldname": "label",
+      "label": "Label",
+      "fieldtype": "Data",
+      "required": true,
+      "in_list_view": true,
+      "idx": 3
+    },
+    {
+      "fieldname": "action_type",
+      "label": "Action Type",
+      "fieldtype": "Select",
+      "options": "server\nclient\nroute\nmodal\nexternal",
+      "default": "server",
+      "idx": 4
+    },
+    {
+      "fieldname": "handler",
+      "label": "Handler",
+      "fieldtype": "Data",
+      "idx": 5
+    },
+    {
+      "fieldname": "route",
+      "label": "Route",
+      "fieldtype": "Data",
+      "idx": 6
+    },
+    {
+      "fieldname": "method",
+      "label": "Method",
+      "fieldtype": "Select",
+      "options": "GET\nPOST\nPUT\nPATCH\nDELETE",
+      "default": "POST",
+      "idx": 7
+    },
+    {
+      "fieldname": "permission",
+      "label": "Permission",
+      "fieldtype": "Data",
+      "idx": 8
+    },
+    {
+      "fieldname": "visible_when",
+      "label": "Visible When",
+      "fieldtype": "Code",
+      "idx": 9
+    },
+    {
+      "fieldname": "enabled",
+      "label": "Enabled",
+      "fieldtype": "Check",
+      "default": "1",
+      "in_list_view": true,
+      "idx": 10
+    },
+    {
+      "fieldname": "idx",
+      "label": "Index",
+      "fieldtype": "Int",
+      "default": "0",
+      "idx": 11
+    }
+  ],
+  "actions": []
+}

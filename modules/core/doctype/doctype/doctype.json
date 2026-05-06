@@ -1,0 +1,114 @@
+{
+  "name": "DocType",
+  "module": "Core",
+  "label": "DocType",
+  "table_name": "core_doctype",
+  "is_core": true,
+  "is_single": false,
+  "is_submittable": false,
+  "is_tree": false,
+  "is_child_table": false,
+  "allow_import": true,
+  "allow_export": true,
+  "track_changes": true,
+  "controller": "internal/core/doctype",
+  "naming_rule": "field:name",
+  "fields": [
+    {
+      "fieldname": "name",
+      "label": "Name",
+      "fieldtype": "Data",
+      "required": true,
+      "unique": true,
+      "in_list_view": true,
+      "idx": 1
+    },
+    {
+      "fieldname": "module",
+      "label": "Module",
+      "fieldtype": "Link",
+      "options": "Module Def",
+      "required": true,
+      "in_list_view": true,
+      "idx": 2
+    },
+    {
+      "fieldname": "label",
+      "label": "Label",
+      "fieldtype": "Data",
+      "required": true,
+      "in_list_view": true,
+      "idx": 3
+    },
+    {
+      "fieldname": "table_name",
+      "label": "Table Name",
+      "fieldtype": "Data",
+      "required": true,
+      "unique": true,
+      "idx": 4
+    },
+    {
+      "fieldname": "is_single",
+      "label": "Is Single",
+      "fieldtype": "Check",
+      "default": "0",
+      "idx": 5
+    },
+    {
+      "fieldname": "is_submittable",
+      "label": "Is Submittable",
+      "fieldtype": "Check",
+      "default": "0",
+      "idx": 6
+    },
+    {
+      "fieldname": "is_tree",
+      "label": "Is Tree",
+      "fieldtype": "Check",
+      "default": "0",
+      "idx": 7
+    },
+    {
+      "fieldname": "is_child_table",
+      "label": "Is Child Table",
+      "fieldtype": "Check",
+      "default": "0",
+      "idx": 8
+    },
+    {
+      "fieldname": "controller",
+      "label": "Controller",
+      "fieldtype": "Data",
+      "idx": 9
+    },
+    {
+      "fieldname": "naming_rule",
+      "label": "Naming Rule",
+      "fieldtype": "Select",
+      "options": "autoname\nfield:name\nseries\nmanual",
+      "default": "autoname",
+      "idx": 10
+    }
+  ],
+  "actions": [
+    {
+      "action_name": "sync_doctype",
+      "label": "Sync DocType",
+      "action_type": "server",
+      "handler": "core.doctype.sync",
+      "method": "POST",
+      "permission": "System Manager",
+      "idx": 1
+    },
+    {
+      "action_name": "generate_table",
+      "label": "Generate Table",
+      "action_type": "server",
+      "handler": "core.doctype.generate_table",
+      "method": "POST",
+      "permission": "System Manager",
+      "idx": 2
+    }
+  ]
+}

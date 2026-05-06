@@ -1,0 +1,47 @@
+{
+  "name": "DocType State",
+  "module": "Core",
+  "label": "DocType State",
+  "table_name": "core_doctype_state",
+  "is_core": true,
+  "is_single": false,
+  "is_submittable": false,
+  "is_tree": false,
+  "is_child_table": true,
+  "allow_import": true,
+  "allow_export": true,
+  "track_changes": true,
+  "controller": "internal/core/doctypestate",
+  "naming_rule": "autoname",
+  "fields": [
+    {
+      "fieldname": "title",
+      "label": "Title",
+      "fieldtype": "Data",
+      "required": true,
+      "reqd": true,
+      "in_list_view": true,
+      "idx": 1
+    },
+    {
+      "fieldname": "color",
+      "label": "Color",
+      "fieldtype": "Select",
+      "options": "Blue\nCyan\nGray\nGreen\nLight Blue\nOrange\nPink\nPurple\nRed\nYellow",
+      "default": "Blue",
+      "required": true,
+      "reqd": true,
+      "in_list_view": true,
+      "idx": 2
+    },
+    {
+      "fieldname": "custom",
+      "label": "Custom",
+      "fieldtype": "Check",
+      "default": "0",
+      "hidden": true,
+      "idx": 3
+    }
+  ],
+  "actions": []
+}

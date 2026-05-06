@@ -1,0 +1,83 @@
+{
+  "name": "DocType Link",
+  "module": "Core",
+  "label": "DocType Link",
+  "table_name": "core_doctype_link",
+  "is_core": true,
+  "is_single": false,
+  "is_submittable": false,
+  "is_tree": false,
+  "is_child_table": true,
+  "allow_import": true,
+  "allow_export": true,
+  "track_changes": true,
+  "controller": "internal/core/doctypelink",
+  "naming_rule": "autoname",
+  "fields": [
+    {
+      "fieldname": "link_doctype",
+      "label": "Link DocType",
+      "fieldtype": "Link",
+      "options": "DocType",
+      "required": true,
+      "reqd": true,
+      "in_list_view": true,
+      "idx": 1
+    },
+    {
+      "fieldname": "link_fieldname",
+      "label": "Link Fieldname",
+      "fieldtype": "Data",
+      "required": true,
+      "reqd": true,
+      "in_list_view": true,
+      "idx": 2
+    },
+    {
+      "fieldname": "parent_doctype",
+      "label": "Parent DocType",
+      "fieldtype": "Link",
+      "options": "DocType",
+      "depends_on": "is_child_table",
+      "mandatory_depends_on": "is_child_table",
+      "idx": 3
+    },
+    {
+      "fieldname": "table_fieldname",
+      "label": "Table Fieldname",
+      "fieldtype": "Data",
+      "idx": 4
+    },
+    {
+      "fieldname": "group",
+      "label": "Group",
+      "fieldtype": "Data",
+      "in_list_view": true,
+      "idx": 5
+    },
+    {
+      "fieldname": "hidden",
+      "label": "Hidden",
+      "fieldtype": "Check",
+      "default": "0",
+      "idx": 6
+    },
+    {
+      "fieldname": "is_child_table",
+      "label": "Is Child Table",
+      "fieldtype": "Check",
+      "default": "0",
+      "read_only": true,
+      "idx": 7
+    },
+    {
+      "fieldname": "custom",
+      "label": "Custom",
+      "fieldtype": "Check",
+      "default": "0",
+      "hidden": true,
+      "idx": 8
+    }
+  ],
+  "actions": []
+}

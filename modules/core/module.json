@@ -1,0 +1,8 @@
+{
+  "name": "Core",
+  "label": "Core",
+  "description": "Framework core metadata module",
+  "version": "0.0.1",
+  "is_core": true,
+  "enabled": true
+}

@@ -1,0 +1,101 @@
+{
+  "name": "DocField",
+  "module": "Core",
+  "label": "DocField",
+  "table_name": "core_docfield",
+  "is_core": true,
+  "is_single": false,
+  "is_submittable": false,
+  "is_tree": false,
+  "is_child_table": true,
+  "allow_import": true,
+  "allow_export": true,
+  "track_changes": true,
+  "controller": "internal/core/docfield",
+  "naming_rule": "autoname",
+  "fields": [
+    {
+      "fieldname": "doctype",
+      "label": "DocType",
+      "fieldtype": "Link",
+      "options": "DocType",
+      "required": true,
+      "in_list_view": true,
+      "idx": 1
+    },
+    {
+      "fieldname": "fieldname",
+      "label": "Field Name",
+      "fieldtype": "Data",
+      "required": true,
+      "in_list_view": true,
+      "idx": 2
+    },
+    {
+      "fieldname": "label",
+      "label": "Label",
+      "fieldtype": "Data",
+      "required": true,
+      "in_list_view": true,
+      "idx": 3
+    },
+    {
+      "fieldname": "fieldtype",
+      "label": "Field Type",
+      "fieldtype": "Select",
+      "options": "Data\nText\nSmall Text\nLong Text\nInt\nFloat\nCurrency\nCheck\nDate\nDatetime\nTime\nSelect\nLink\nTable\nAttach\nJSON\nCode",
+      "required": true,
+      "in_list_view": true,
+      "idx": 4
+    },
+    {
+      "fieldname": "options",
+      "label": "Options",
+      "fieldtype": "Small Text",
+      "idx": 5
+    },
+    {
+      "fieldname": "required",
+      "label": "Required",
+      "fieldtype": "Check",
+      "default": "0",
+      "idx": 6
+    },
+    {
+      "fieldname": "unique_field",
+      "label": "Unique",
+      "fieldtype": "Check",
+      "default": "0",
+      "idx": 7
+    },
+    {
+      "fieldname": "read_only",
+      "label": "Read Only",
+      "fieldtype": "Check",
+      "default": "0",
+      "idx": 8
+    },
+    {
+      "fieldname": "hidden",
+      "label": "Hidden",
+      "fieldtype": "Check",
+      "default": "0",
+      "idx": 9
+    },
+    {
+      "fieldname": "in_list_view",
+      "label": "In List View",
+      "fieldtype": "Check",
+      "default": "0",
+      "idx": 10
+    },
+    {
+      "fieldname": "idx",
+      "label": "Index",
+      "fieldtype": "Int",
+      "default": "0",
+      "idx": 11
+    }
+  ],
+  "actions": []
+}
